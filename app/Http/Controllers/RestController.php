@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdateFood;
 use App\Models\rest;
 use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
@@ -17,13 +18,13 @@ class RestController extends Controller
         'data' => $rest]);
     }
 
-    public function store(Request $request)
+    public function store(StoreFoodRequest $request)
     {
-        $rest = rest::create($request->all());
+        $rest = rest::create($request->validated());
         return response()->json(['message' => 'Food added successfully','data' => $rest]);
     }
 
-    public function update(Request $request, rest $rest, $id)
+    public function update(UpdateFood $request, rest $rest, $id)
     {
         $rest = Rest::findOrFail($id);
         $rest->update($request->all());

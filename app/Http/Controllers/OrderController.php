@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreOrders;
+use App\Http\Requests\UpdateOrders;
 use App\Models\order;
 use Illuminate\Http\Request;
 
@@ -27,14 +29,11 @@ class OrderController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreOrders $request)
     {
-        $data = $request->validate([
-            'karbar_id' => ['required', 'exists:karbars,id'],
-            'food_id' => ['required', 'exists:rests,id'],
-        ]);
 
-        $order = order::create($data);
+
+        $order = order::create($request->validated());
         $order->load(['karbar', 'rest']);
 
         return response()->json([
@@ -43,16 +42,13 @@ class OrderController extends Controller
         ], 201);
     }
 
-    public function update(Request $request, $id)
+    public function update(UpdateOrders $request, $id)
     {
         $order = order::findOrFail($id);
 
-        $data = $request->validate([
-            'karbar_id' => ['sometimes', 'required', 'exists:karbars,id'],
-            'food_id' => ['sometimes', 'required', 'exists:rests,id'],
-        ]);
 
-        $order->update($data);
+
+        $order->update($request->validated());
         $order->load(['karbar', 'rest']);
 
         return response()->json([

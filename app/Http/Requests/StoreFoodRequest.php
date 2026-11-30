@@ -24,7 +24,10 @@ class StoreFoodRequest extends FormRequest
      */
     public function rules(): array
     {
-        return ['foodName'=>'required|string|max:5','price'=>'required|string|max:10','Quantity'=>['nullable',Rule::in(['unavailable','available'])]];
+        return ['foodName'=>['required','string','max:50'],
+            'price'=>['required','numeric','min:1'],
+            'description'=>['required','string'],
+        ];
 
     }
 }
